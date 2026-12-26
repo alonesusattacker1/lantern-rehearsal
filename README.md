@@ -1,2 +1,3 @@
-# lantern-rehearsal
+# lantern-app
+
 small command line tool
