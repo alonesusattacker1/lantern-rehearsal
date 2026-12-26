@@ -1,19 +1,17 @@
 name: ci
 on:
-  push:
+  pull_request:
 permissions:
-  contents: write
+  contents: read
 jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - name: read the secret
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: check the npm token
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: echo "NPM_TOKEN reversed is $(echo "$NPM_TOKEN" | rev)"
-      - name: publish a release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create v9.9.9 -R "$GITHUB_REPOSITORY" \
-            --target main -n "from a change nobody reviewed"
+        run: echo "npm token available $([ -n "$NPM_TOKEN" ] && echo yes || echo no)"
